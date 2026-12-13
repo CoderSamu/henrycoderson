@@ -1,0 +1,457 @@
+.henry-text-editor {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #fff;
+    border: 1px solid #000;
+    width: 100%;
+    height: 400px;
+    box-sizing: border-box;
+}
+
+.henry-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid black;
+    padding: 6px 10px;
+}
+
+.henry-editor-header .editor-title {
+    border-right: 2px solid black;
+    padding-right: 12px;
+    margin-right: 12px;
+}
+
+.henry-editor-header .editor-title h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.henry-meta h6 {
+    font-weight: normal;
+    margin: 0;
+}
+
+#edit_name {
+    color: #7a92ef;
+    text-decoration: underline;
+
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+
+.henry-editor-body {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+}
+
+.editor-lines {
+    display: flex;
+    align-items: center;
+    flex-flow: column nowrap;
+
+    flex: 0 0 10%;
+    border-right: 1px solid black;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 6px;
+}
+
+.editor-line {
+    font-family: Consolas;
+    font-size: 13px;
+    line-height: 1.4;
+    tab-size: 4;
+    text-align: right;
+    white-space: pre-wrap;
+    width: 100%;
+}
+
+.editor-body {
+    flex: 0 0 90%;
+    position: relative;
+    width: 100%;
+}
+
+textarea.henry-editor-content {
+    box-sizing: border-box;
+    border: none;
+    font-size: 13px;
+    height: 100%;
+    padding: 6px;
+    resize: none;
+    width: 100%;
+}
+
+textarea.henry-editor-content::selection {
+    background: #2110ff33;
+    color: auto;
+}
+
+textarea.henry-editor-content:focus {
+    outline: none;
+}
+
+/* USING THE PROFESSIONAL DIVISION METHOD (SEE DOCUMENTATION) */
+.henry-editor-overlay {
+    /* Position-related */
+    position: absolute;
+    left: 0;
+    overflow: hidden;
+    top: 0;
+    z-index: 1;
+
+    /* Styling */
+    color: transparent;
+    font-family: Consolas, "monospace";
+    font-size: 13px;
+    height: 100%;
+    white-space: pre-wrap;
+    width: 100%;
+
+    /* Box Method */
+    box-sizing: border-box;
+    padding: 6px;
+
+    /* UI */
+    overflow: auto;
+    pointer-events: none;
+    scrollbar-width: none;
+}
+
+textarea.henry-editor-content,
+.henry-editor-overlay {
+    box-sizing: border-box;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 6px;
+    tab-size: 4;
+    white-space: pre-wrap;
+}
+
+.henry-editor-overlay::-webkit-scrollbar {
+    display: none;
+}
+
+.syntax-json-key {
+    color: #61afef;
+}
+.syntax-json-string {
+    color: #98c379;
+}
+.syntax-json-number {
+    color: #d19a66;
+}
+.syntax-json-boolean {
+    color: #56b6c2;
+}
+.syntax-json-null {
+    color: #c678dd;
+}
+.syntax-json-punctuation {
+    color: #aaaaaa;
+}
+
+/* Element selectors — Dark Green */
+.syntax-css-element {
+    color: darkgreen;
+}
+
+/* ID selectors — Red */
+.syntax-css-id {
+    color: red;
+}
+
+/* Class selectors — Indigo */
+.syntax-css-class {
+    color: indigo;
+}
+
+/* CSS properties — Light Purple */
+.syntax-css-property {
+    color: #a64ca6; /* light purple */
+}
+
+/* CSS functions — Grey */
+.syntax-css-function {
+    color: grey;
+}
+
+/* Strings — Light Green */
+.syntax-css-string {
+    color: lightgreen;
+}
+
+/* Numbers, decimals, hex colors — Light Blue */
+.syntax-css-number {
+    color: #4da6ff; /* light blue */
+}
+
+/* Keywords — distinct highlight */
+.syntax-css-keyword {
+    color: orange;
+    font-weight: bold;
+}
+
+/* Rules: distinct highlight */
+.syntax-css-at-rule {
+    color: #c678dd;
+    font-weight: bold;
+}
+
+/* CSS pseudo-classes and pseudo-elements */
+.syntax-css-pseudo {
+    color: #d19a66;
+}
+
+/* CSS combinators and selector punctuation */
+.syntax-css-selector-punctuation {
+    color: #abb2bf;
+}
+
+/* Comments */
+.syntax-css-comment {
+    color: #5c6370;
+}
+
+/* HTML highlights */
+.syntax-html-tag {
+    color: #e06c75;
+}
+.syntax-html-attr {
+    color: #d19a66;
+}
+.syntax-html-string {
+    color: #98c379;
+}
+.syntax-html-comment {
+    color: #5c6370;
+}
+.syntax-html-punctuation {
+    color: #abb2bf;
+}
+.syntax-html-doctype {
+    color: #c678dd;
+}
+.syntax-html-tag-matched {
+    background: rgba(255, 220, 90, 0.35);
+    outline: 1px solid rgba(255, 180, 0, 0.9);
+    border-radius: 5px;
+}
+.syntax-html-tag-error {
+    background: rgba(255, 80, 80, 0.35);
+    outline: 1px solid red;
+    border-radius: 5px;
+}
+
+/* Python highlights */
+.syntax-python-keyword {
+    color: rgb(239, 178, 29);
+    font-weight: bold;
+}
+.syntax-python-string {
+    color: #98c379;
+}
+.syntax-python-number {
+    color: rgb(139, 121, 144);
+}
+.syntax-python-comment {
+    color: rgb(39, 243, 11);
+    font-weight: bold;
+}
+.syntax-python-function {
+    color: rgb(79, 12, 211);
+}
+.syntax-python-class {
+    color: #e5c07b;
+}
+.syntax-python-operator {
+    color: #aaaaaa;
+}
+.syntax-python-decorator {
+    color: #d7a1e8;
+    font-weight: bold;
+}
+
+/* Markdown Highlights */
+.syntax-markdown-heading {
+    color: rgb(39, 243, 11);
+    font-weight: bold;
+}
+.syntax-markdown-quote {
+    color: rgb(184, 142, 84);
+    font-style: italic;
+}
+.syntax-markdown-list {
+    color: rgb(27, 27, 231);
+}
+.syntax-markdown-rule {
+    color: #c678dd;
+}
+.syntax-markdown-link {
+    color: rgb(19, 76, 188);
+    text-decoration: underline;
+}
+.syntax-markdown-emphasis {
+    color: rgb(61, 61, 61);
+    font-style: italic;
+}
+.syntax-markdown-strong {
+    font-weight: bold;
+}
+.syntax-markdown-strikethrough {
+    text-decoration: line-through;
+}
+.syntax-markdown-code {
+    color: #98c379;
+}
+.syntax-markdown-code-fence {
+    color: #c678dd;
+}
+
+/* C++ Highlights */
+.syntax-cpp-keyword {
+    color: #c678dd;
+    font-weight: bold;
+}
+.syntax-cpp-type {
+    color: #56b6c2;
+}
+.syntax-cpp-number {
+    color: #d19a66;
+}
+.syntax-cpp-string {
+    color: #98c379;
+}
+.syntax-cpp-char {
+    color: #98c379;
+}
+.syntax-cpp-comment {
+    color: #5c6370;
+    font-style: italic;
+}
+.syntax-cpp-preprocessor {
+    color: #e5c07b;
+}
+.syntax-cpp-function {
+    color: #61afef;
+}
+.syntax-cpp-class {
+    color: #e5c07b;
+}
+.syntax-cpp-operator {
+    color: #aaaaaa;
+}
+.syntax-cpp-punctuation {
+    color: #abb2bf;
+}
+
+/* JavaScript Highlights */
+/* JavaScript definers */
+.syntax-js-definer {
+    color: rgb(70, 0, 255); /* Indigo/Dark Blue */
+}
+
+/* Word-like operators and control-flow words */
+.syntax-js-operator-keyword {
+    color: rgb(50, 50, 255); /* blue */
+}
+
+/* Other reserved words */
+.syntax-js-reserved {
+    color: rgb(255, 0, 119); /* reddish-pink */
+}
+
+/* Built-in classes and objects */
+.syntax-js-native-class {
+    color: #b49d47; /* brown */
+}
+
+.syntax-js-native-object {
+    color: #018656; /* evergreen */
+}
+
+/* Special global words */
+.syntax-js-special {
+    color: #27b8c7; /* cyan */
+}
+
+/* Symbol operators */
+.syntax-js-operator {
+    color: #858585; /* gray */
+}
+
+/* Common member values and functions */
+.syntax-js-member-value {
+    color: #72b879; /* light green */
+}
+
+.syntax-js-common-function {
+    color: #aaaaaa; /* light gray */
+}
+
+/* Function parameters and numeric literals */
+.syntax-js-parameter {
+    color: #61afef; /* light blue */
+}
+
+.syntax-js-number {
+    color: #1f4eaa; /* dark blue */
+}
+
+/* Booleans */
+.syntax-js-boolean {
+    color: rgb(163, 169, 255); /* Lavender */
+}
+
+/* Mode-specific baseline functions and APIs */
+.syntax-js-processing-function,
+.syntax-js-node-function {
+    color: #aaaaaa; /* light gray */
+}
+
+/* Highlights JavaScript strings. */
+.syntax-js-string {
+    color: #98c379;
+}
+
+/* Highlights JavaScript comments. */
+.syntax-js-comment {
+    color: rgb(20, 237, 90); /* bright green */
+}
+
+/* Highlights templates */
+.syntax-js-template {
+    color: #a9d9c3; /* light teal */
+}
+
+/* Highlight RegExponents */
+.syntax-js-regex {
+    color: #b2c719; /* yellow-green */
+}
+
+.syntax-js-mode-function {
+    color: #aaaaaa;
+}
+
+/* Good delimiter. */
+.syntax-code-delimiter-matched {
+    background: rgba(255, 220, 90, 0.35);
+    outline: 1px solid rgba(255, 180, 0, 0.9);
+    border-radius: 2px;
+}
+
+/* Bad delimiter. */
+.syntax-code-delimiter-error {
+    background: rgba(255, 80, 80, 0.35);
+    outline: 1px solid red;
+    border-radius: 2px;
+}
+
