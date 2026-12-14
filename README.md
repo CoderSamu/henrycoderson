@@ -13,13 +13,13 @@ Thank you for using Version 1.41.1 of the Henry Coderson KA Repositories, availa
 
 ## INTRODUCTION
 
-Welcome to the Henry Coderosn Khan Academy Repositories! This specific repository is for the Khan Academy Community, providing a dozen or more APIs to help coders code without actually having to code :). The Page, HTMLCarousel, and Editor APIs are all now available on this version of the repository at no cost to you. 
+Welcome to the Henry Coderosn Khan Academy Repositories! This specific repository is for the Khan Academy Community, providing a dozen or more APIs to help coders code without actually having to code :). The Page, HTMLCarousel, and Editor APIs are now available in this version of the repository at no cost. 
 
-What I'm planning on next is jscanvas.js, a JavaScript branch that I hope will provide more features than the current Processing.js. It'll actually provide both 2D and 3D features in one breath, along with new functions Khan Academy—and the world—has never seen. That, along with the GIFPlayerAPI (*an API intended to allow playing combined GIFs in KA in a video-like format*) will be released in the first package: Version two! 
+What I'm planning on next is jscanvas.js, a JavaScript branch that I hope will provide more features than the current Processing.js. It'll actually provide both 2D and 3D features in one breath, along with new functions Khan Academy—and the world—has never seen. That, along with the GIFPlayerAPI (*an API intended to allow playing combined GIFs on KA in a video-like format*), will be released in the first package: Version two! 
 
 #### UNITED STATES OUTLINES
 
-![1797268336065](image/readmetemplate/1797268336065.png)
+![Image of California](statesofcorn.png)
 
 As you may know, I've been working on several states. When I finished this third version of the README, I had finished 11 states. The following list orders them by the date of creation.
 
