@@ -6,8 +6,9 @@
  * Copyright (c) Henry Coderson and all affiliates. All rights reserved.
  * 
  * REVISED: 2026-08-26: Fixed create function issue
- * REVISED: 2026-08-26, 4:16 EST: Fixed activate, remove, and modify functions with the querySelector issue.
- * REVISED: 2026-08-26, 4:23 EST: Fixed activate, remove, and modify functions with the ID issue. Use querySelector for IDs.
+ * REVISED: 2026-08-26, 4:16 PM EST: Fixed activate, remove, and modify functions with the querySelector issue.
+ * REVISED: 2026-08-26, 4:23 PM EST: Fixed activate, remove, and modify functions with the ID issue. Use querySelector for IDs.
+ * REVISED: 2026-12-14, 4:33 PM EST: Fixed activate with the hiding issue.
 */
 
 /** Page class */
@@ -91,11 +92,11 @@ class PageAPI {
 		}
 
 		// Hide all pages
-		for (var i = 0; i < this.pages.length; i++) {
+		for (var i in this.pages) {
 			// Skip for loop objects
 			if (!(this.pages[i] instanceof Element)) continue;
 
-			// Store scanned page in single variable
+			// Store scanned page in a single variable
 			let page = this.pages[i];
 
 			// Hide all pages
