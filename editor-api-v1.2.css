@@ -249,6 +249,7 @@ textarea.henry-editor-content,
     background: rgba(255, 80, 80, 0.35);
     outline: 1px solid red;
     border-radius: 5px;
+    text-decoration: red wavy underline;
 }
 
 /* Python highlights */
@@ -453,5 +454,6 @@ textarea.henry-editor-content,
     background: rgba(255, 80, 80, 0.35);
     outline: 1px solid red;
     border-radius: 2px;
+    text-decoration: red wavy underline;
 }
 
