@@ -1,0 +1,41 @@
+<!-- An example of the EditorAPI -->
+<!-- DOCTYPE html -->
+<html>
+    <!-- Handle Metadata and Styling -->
+    <head>
+        <meta charset="utf-8">
+        <title>EditorAPI Example/title>
+        
+        <!-- Make sure the fonts actually load before we use the fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <!-- Load Google Fonts -->
+        <link href="https://fonts.googleapis.com/css?family=Material+Icons|Google+Sans|Lato|Material+Symbols+Outlined|Quicksand|Poppins|Saira+Semi+Condensed|MuseoModerno|Fira+Code|JetBrains+Mono" rel="stylesheet"/>
+
+        <link rel="stylesheet" href="editor-api-v1.2.css"/>
+    </head>
+    <body>
+        <div class="henry-text-editor" data-language="python" data-project-name="Blank Project" data-project-id="blank_project">
+            <!-- The Heading -->
+            <div class="henry-editor-header">
+                <div class="editor-title">
+                    <h3>Blank Project <span id="edit_name">(edit)</span></h3>
+                </div>
+                <div class="henry-meta">
+                    <h6>No metadata here! Go save the project first.</h6>
+                </div>
+            </div>
+            <!-- The Body -->
+            <div class="henry-editor-body">
+                <div class="editor-lines"></div>
+                <div class="editor-body">
+                    <textarea class="henry-editor-content"></textarea>
+                    <div class="henry-editor-overlay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Retrieve the actually functioning -->
+        <script src="editor-api-v1.2.js" type="application/javascript"/>
+    </body>
+</html>
+        
