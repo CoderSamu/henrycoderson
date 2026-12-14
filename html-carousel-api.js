@@ -433,7 +433,7 @@ if (!window.HTMLCarousel) {
             },
 
             // Basic UI features
-            UserInteraction: (carousel) => {
+            UserInteraction: (carousel, delay) => {
                 // To use inside events 
                 var THIS = this;
                 
@@ -447,9 +447,9 @@ if (!window.HTMLCarousel) {
                 // When the carousel is hovered over, stop the auto-sliding.
                 carousel.onmouseover = (evt) => THIS._autoSlideRunning = false;
 
-                // When the mouse exits carousel, restart carousel at a random time
+                // When the mouse exits the carousel, restart the carousel at a random time
                 carousel.onmouseout = (evt) => THIS.timeout(
-                    10000, carousel
+                    this._autoSlideDelay || delay, carousel
                 )        
 
                 // Set up start positions
