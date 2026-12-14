@@ -195,7 +195,7 @@ The remove function removes a desired carousel, but it's worth noting that the f
 
 #### `deleteSet`
 
-This function removes a set, and it requires two arguments (`set`, `carousel`). The `set` argument must be an index number or a `Element`; the function does not allow the HTML ID option. This function works by removing the set from the `carousel`'s track, but this carousel can only be an Element.
+This function removes a set, and it requires two arguments (`set`, `carousel`). The `set` argument must be an index number or an `Element`; the function does not allow the HTML ID option. This function works by removing the set from the `carousel`'s track, but this carousel can only be an Element.
 
 #### `slide`, `loop`, and `timeout`
 
@@ -207,10 +207,62 @@ The loop function handles the actual automatic slideshow movement. This uses `re
 
 This is an object that contains two functions that set up required or optional UI features. The required one is `configure.buttons`, which controls the buttons and the click handlers. The optional features are in `UserInteraction`, which contains both the touchscreen support for mobile phones and the pause-on-hover feature that prevents the carousel from getting dizzy.
 
+## EditorAPI
+
+### DISCLAIMER
+
+You should use the [CSS stylesheets](editor-api-v1.2.css) with the EditorAPI! This ensures that you're getting the right outcomes. Because jsDelivr stylesheets don't work through Khan Academy's filters, you should paste the CDN code along with this font list:
+
+```HTML
+<link href=
+    "https://fonts.googleapis.com/css?family=Material+Icons|Google+Sans|Lato|Material+Symbols+Outlined|Quicksand|Poppins|Saira+Semi+Condensed|MuseoModerno|Fira+Code|JetBrains+Mono" rel="stylesheet"
+/>
+```
+
+### Intro
+
+This API was released on December 14th, 2026. Like the HTMLCarousel API, it is a `class` supported in Khan Academy by only defining it if it hasn't been defined yet. It's the most complex of the APIs; it provides the basic features required for a fully working editor! The current version supports HTML, CSS, JavaScript, JSON, C++, Markdown, and plaintext, with full highlighting, basic features (i.e., four-tab indentation, same-line indentation, Ctrl+/ commenting) along with highlighting support for Node.js and Processing.js.
+
+This API was intended to be used alongside jscanvas.js for the purpose of drawing live on a canvas, but I got carried away and created an API that can be used for just about anything! It comes with 21 functions (including `constructor`).
+
+* `constructor()`: Creates the `EditorAPI` object.
+* `isInsideRawTextTag(source, position, tagNames=null)`: A `static` function that checks if a source (intended to be HTML source code), starting at the index `position`, is inside an HTML tag that doesn't use HTML. &lt;sass-scipt&gt;, &lt;script&gt;, &lt;sass-style&gt;, &lt;style&gt;, &lt;style-sass&gt; are the only tags accepted as an `Array` through the `tagNames` array. The tags in that array are the ones the function checks to see whether the user is typing one.
+* `findMatchingHTMLTags (source, position)`: `static` function; finds the matching opening or closing HTML tag at the caret `position`. It is void in comments and ignores tags like `<img>` or `<br>`. Returns the following:
+
+```JavaScript
+{
+	opening: { start, end, name, isClosing, pair },
+    closing: { start, end, name, isClosing, pair },
+}
+```
+
+* `findHTMLTagErrors(source)`: `static` function that scans an HTML string and returns a `Set` containing the character positions where malformed or unmatched HTML tags start. The result is a Set<number></number>, where each number is the starting character index of an erroneous tag. For example, `<div></span></div>` marks the position of `<span>` as an error.
+* `returnSelectedLines(ta)`: `static` function that returns an `Object` containing *one* `Array`: `lines`. If the user isn't selecting any content from `ta`, `lines` is an empty `Array`. Otherwise, it returns an `Array` containing `Objects` for each selected line. Each `Object` contains the line's index (relative to `ta`'s total number of lines), and the line's text.
+* `findLinesAroundRange(startIndex, endIndex, ta)`: `static` function that finds lines around a range starting from `startIndex` and ending at `endIndex`. Returns an Object containing the properties `before`, all lines before `startIndex`, and `after`, all lines after `endIndex`. The indices are relative to the number of lines (`\n`) in `ta`.
+* `isInsideSpecialComment(source, index)`: `static` function that checks if a user is typing inside a special/JSDoc comment. It loops through `source` (a string), ending at `index`, to check if the user is typing inside a special/JSDoc comment. Returns `true` if the conditions are met.
+* `highlightJavaScriptTemplate(token)`: A private function that returns the highlighted `<span>` for JavaScript Templates. The content inside `${}` is highlighted as normal JavaScript. Because this function is private, it can't be used outside the class.
+* `tools`: a `prototype` Function that allows language-specific features such as `Ctrl+/` commenting, JSDoc comment features, and the auto-entering/opening of pairs.
+* `escapeHTML(text)`: Replaces characters like &lt; with &lt, so highlighting the overlay with `<span>` tags doesn't treat the tokens as HTML.
+* `lines`: Syncs the editor lines. Updated in `renderOverlay`.
+* `setup`: Runs everything in one breath!
+* `getLanguage`: Returns an `Object` with the editor's specified language and mode. An unspecified language is flagged as "plaintext."
+* `renderOverlay`: Syncs the overlay as the editor is updated.
+* `highlightCodeDelimiters(highlighted, source, caret, language)`: This function scans code for `()`, `[]`, and `{}` delimiters and adds CSS highlighting to the syntax-highlighted HTML.  It does the following...
+  * Hides delimiters inside strings and comments from matching logic.
+  * Matches delimiters according to nesting.
+  * Adds `.syntax-code-delimiter-matched` to the opening and closing delimiter nearest the caret.
+  * Adds `.syntax-code-delimiter-error` to unmatched or incorrectly ordered delimiters.
+  * Preserves existing syntax highlighting.
+  * Returns the updated HTML string.
+* `highlightCSS(text), highlightMarkdown(text), highlightPython(text), highlightJavaScript(text), highlightCPP(text)`: These five functions return the highlighted content according to their languages. HTML and JSON are highlighted in the following `highlight` function.
+* `highlight`: Ultimately highlights everything on the overlay, and is run in `renderOverlay`. HTML and CSS highlighting are handled here, while the other languages are called as functions and assigned to `overlay.innerHTML`.
+* `setLanguage(language)`: Aborts all previous event listeners, changes the language, and resets it all.
+
+
 ## Disclaimer
 
-This repository, officially called Henry Coderson KA Repositories, is under progress. AllentownCoder recently gave me all rights to this account; I now have full access to replicate or republish all existing files. This repository is *unfinished*, and upcoming APIs, including the GIFPlayerAPI, will come soon, likely when the official Version 2 of this repository is released!
+This repository, officially called Henry Coderson KA Repositories, is under development. AllentownCoder recently gave me all rights to this account; I now have full access to replicate or republish all existing files. This repository is *unfinished*, and upcoming APIs, including the GIFPlayerAPI, will come soon, likely when the official Version 2 of this repository is released!
 
 ## Credits
 
-All code and documentation are respectfully owned by Henry Coderson, 2026-27. Licensed under the the Apache License 2.0, which allows the commercialization of these files. **Notice that all files outside this repository are void from this license!**
+All code and documentation are respectfully owned by Henry Coderson, 2026-27. Licensed under the Apache License 2.0, which allows the commercialization of these files. **Notice that all files outside this repository are void of this license!**
